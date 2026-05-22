@@ -16,4 +16,8 @@ public class Configuracion {
     public static final int DELAY_PRODUCTOR  = 500;
 
     public static final int DELAY_CONSUMIDOR = 800;
+
+    public static final int DELAY_GUI        = 100;
+
+    public static final String TITULO_VENTANA = "Productor-Consumidor con Semáforos";
 }

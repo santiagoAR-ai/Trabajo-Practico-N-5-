@@ -1,32 +1,38 @@
 import buffer.BufferCircular;
 import config.Configuracion;
+import gui.VentanaPrincipal;
 import hilos.Consumidor;
 import hilos.Productor;
+
+import javax.swing.*;
+import java.lang.reflect.InvocationTargetException;
 
 
 public class Main {
 
-    public static void main(String[] args) throws InterruptedException {
-
-        System.out.println("=== Problema del Productor-Consumidor con Semáforos ===");
-        System.out.printf("Buffer: %d posiciones | Productores: %d | Consumidores: %d | Ítems por hilo: %d%n%n",
-                Configuracion.BUFFER_SIZE,
-                Configuracion.NUM_PRODUCTORES,
-                Configuracion.NUM_CONSUMIDORES,
-                Configuracion.ITEMS_POR_HILO);
+    public static void main(String[] args) throws InterruptedException, InvocationTargetException {
 
 
-        BufferCircular buffer = new BufferCircular();
+        VentanaPrincipal[] ventanaRef = new VentanaPrincipal[1];
+        SwingUtilities.invokeAndWait(() -> {
+            ventanaRef[0] = new VentanaPrincipal();
+            ventanaRef[0].setVisible(true);
+        });
+
+        VentanaPrincipal ventana = ventanaRef[0];
+
+
+        BufferCircular buffer = new BufferCircular(ventana);
 
 
         Thread[] productores  = new Thread[Configuracion.NUM_PRODUCTORES];
         Thread[] consumidores = new Thread[Configuracion.NUM_CONSUMIDORES];
 
         for (int i = 0; i < Configuracion.NUM_PRODUCTORES; i++) {
-            productores[i] = new Productor(i + 1, buffer);
+            productores[i] = new Productor(i + 1, buffer, ventana);
         }
         for (int i = 0; i < Configuracion.NUM_CONSUMIDORES; i++) {
-            consumidores[i] = new Consumidor(i + 1, buffer);
+            consumidores[i] = new Consumidor(i + 1, buffer, ventana);
         }
 
 
